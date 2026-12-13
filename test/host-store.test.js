@@ -22,7 +22,7 @@ async function withStore(run) {
   }
 }
 
-function createHost({ ready = true, rejection } = {}) {
+function createHost({ ready = true, rejection, hasRequestRejection = true, peer } = {}) {
   const services = new Map();
   const injections = [];
   const effects = [];
@@ -34,7 +34,7 @@ function createHost({ ready = true, rejection } = {}) {
       return () => { if (route === value) route = undefined; };
     },
   };
-  const connection = { requestRejection: () => rejection };
+  const connection = hasRequestRejection ? { requestRejection: () => rejection } : {};
   const ctx = {
     sessions: { get() {} },
     get: (name) => services.get(name),
@@ -87,7 +87,7 @@ function createHost({ ready = true, rejection } = {}) {
     get route() { return route; },
     warnings,
     setReady,
-    async request(method, value) {
+    async request(method, value, requestPeer = peer) {
       assert.ok(route, 'store route must be registered');
       const body = Buffer.isBuffer(value) ? value : typeof value === 'string' ? Buffer.from(value) : Buffer.from(JSON.stringify(value ?? {}));
       const request = Readable.from([body]);
@@ -96,7 +96,7 @@ function createHost({ ready = true, rejection } = {}) {
       await route.handler(request, {
         writeHead(status, headers = {}) { response.status = status; response.headers = headers; },
         end(body) { response.body = body; },
-      });
+      }, requestPeer);
       return response;
     },
   };
@@ -166,6 +166,19 @@ test('host admission rejection leaves the store untouched', async () => {
     const host = createHost({ rejection: 403 });
     assert.equal((await host.request('PUT', { version: 1 })).status, 403);
     assert.deepEqual(await readdir(root), []);
+  });
+});
+
+test('DSH 0.3.0 route auth requires an owner peer when requestRejection is absent', async () => {
+  await withStore(async ({ file }) => {
+    const host = createHost({ hasRequestRejection: false });
+    assert.equal(host.route.auth, 'required');
+    assert.equal((await host.request('GET', undefined, undefined)).status, 401);
+    assert.equal((await host.request('PUT', { version: 1 }, { principal: { kind: 'guest' } })).status, 403);
+    await assert.rejects(readFile(file), { code: 'ENOENT' });
+    assert.equal((await host.request('GET', undefined, { principal: { kind: 'owner' } })).status, 200);
+    assert.equal((await host.request('PUT', { version: 1, skin: 'slack' }, { principal: { kind: 'owner' } })).status, 204);
+    assert.equal(JSON.parse(await readFile(file, 'utf8')).skin, 'slack');
   });
 });
 

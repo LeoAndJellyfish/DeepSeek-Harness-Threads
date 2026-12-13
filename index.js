@@ -54,8 +54,9 @@ function installStore(ctx) {
       () =>
         webCtx.webServer.register({
           kind: 'exact',
+          auth: 'required',
           path: STORE_ROUTE,
-          handler: (req, res) => handleStore(webCtx, webCtx.connection, req, res),
+          handler: (req, res, peer) => handleStore(webCtx, webCtx.connection, req, res, peer),
         }),
       'threads: store route',
     );
@@ -157,10 +158,16 @@ function persistStore(file, text, patch) {
   return writing;
 }
 
-async function handleStore(ctx, connection, req, res) {
-  const rejection = connection.requestRejection(req);
-  if (rejection !== undefined) {
-    res.writeHead(rejection);
+async function handleStore(ctx, connection, req, res, peer) {
+  if (typeof connection?.requestRejection === 'function') {
+    const rejection = connection.requestRejection(req);
+    if (rejection !== undefined) {
+      res.writeHead(rejection);
+      res.end();
+      return;
+    }
+  } else if (peer?.principal?.kind !== 'owner') {
+    res.writeHead(peer === undefined ? 401 : 403);
     res.end();
     return;
   }

@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）侧边线程对话插件，提供独立回复面板、Slack 消息布局及原生／Slack／爵士三种界面配色。点击任意一轮回答下的「回复」，即可在右侧栏继续追问。
 
-当前版本：**0.15.0** · 包名：`dsh-threads` · [版本下载](https://github.com/LeoAndJellyfish/DeepSeek-Harness-Threads/releases/tag/v0.15.0) · [问题反馈](https://github.com/LeoAndJellyfish/DeepSeek-Harness-Threads/issues)
+当前版本：**0.15.1** · 包名：`dsh-threads` · [版本下载](https://github.com/LeoAndJellyfish/DeepSeek-Harness-Threads/releases/tag/v0.15.1) · [问题反馈](https://github.com/LeoAndJellyfish/DeepSeek-Harness-Threads/issues)
 
 ## 安装
 
@@ -11,7 +11,7 @@ DeepSeek Harness（DSH）侧边线程对话插件，提供独立回复面板、S
 从 GitHub 安装固定版本：
 
 ```powershell
-dsh plugin --profile web add github:LeoAndJellyfish/DeepSeek-Harness-Threads#v0.15.0
+dsh plugin --profile web add github:LeoAndJellyfish/DeepSeek-Harness-Threads#v0.15.1
 ```
 
 安装完成后重启 `dsh web`，刷新浏览器。在一轮已完成的回答下确认「回复」入口，在设置的「线程与外观」页选择消息布局和界面配色。
@@ -28,7 +28,7 @@ dsh plugin --profile web add github:LeoAndJellyfish/DeepSeek-Harness-Threads
 
 ```text
 请使用当前桌面端内置的 plugin_manager 安装
-github:LeoAndJellyfish/DeepSeek-Harness-Threads#v0.15.0。
+github:LeoAndJellyfish/DeepSeek-Harness-Threads#v0.15.1。
 先检查当前 profile 和已安装的同名插件，已有安装时核对来源与版本；
 通过工具支持的安装或更新操作完成，并报告实际安装版本和重启要求。
 ```
@@ -37,10 +37,10 @@ github:LeoAndJellyfish/DeepSeek-Harness-Threads#v0.15.0。
 
 ### 离线资源包
 
-下载 Release 中的 `dsh-threads-0.15.0.tgz`，在文件所在目录执行：
+下载 Release 中的 `dsh-threads-0.15.1.tgz`，在文件所在目录执行：
 
 ```powershell
-dsh plugin --profile web add ./dsh-threads-0.15.0.tgz
+dsh plugin --profile web add ./dsh-threads-0.15.1.tgz
 ```
 
 也可下载 ZIP，解压后使用包含 `package.json` 的目录绝对路径：
@@ -63,7 +63,7 @@ dsh plugin --profile web remove dsh-threads
 
 ### 运行条件
 
-运行条件：DSH `>=0.2.2-rc.3 <0.2.3-0`，Node.js 24 及以上。当前验证基线为 DSH `0.2.2-rc.3`。
+运行条件：DSH `>=0.2.2-rc.3 <0.4.0-0`，Node.js 24 及以上。当前验证基线为 DSH `0.3.0-rc.1`。
 
 插件使用 DSH 的会话分叉、右侧栏、聊天节点插槽、Theme 服务和 Markdown 模块。客户端声明为 `web`，由 DSH Web 界面加载；官方桌面端通过内置 Web 界面加载。宿主版本升级可能调整这些接口。
 

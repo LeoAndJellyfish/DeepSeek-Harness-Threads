@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.15.1 — 2026-12-13
+
+- 适配 DSH `0.3.0-rc.1` 与 `0.3.x` 系列：扩展 `engines.dsh` 兼容范围至 `>=0.2.2-rc.3 <0.4.0-0`。
+- 兼容 `@deepseek-ai/dsh-host-webserver` 0.3.0 鉴权契约：路由显式声明 `auth: 'required'`，在无 `connection.requestRejection` 时校验 `peer.principal.kind === 'owner'`（同时保留对 0.2.x `connection.requestRejection` 的向后兼容）。
+- 补充 DSH `0.3.0` 路由鉴权单元测试，并在真实 DSH `0.3.0-rc.1` 运行时校验版本兼容声明。
+
 ## 0.15.0 — 2026-11-14
 
 - 合并独立 `dsh-slack-theme` 的 Slack 原版浅深色色板、深蓝侧栏、绿色按钮及组件配色。
